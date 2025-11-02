@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeHub - Your Complete Wellness Platform</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🌟 LifeHub</div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">📊 Dashboard</li>
+                <li class="nav-item" data-section="finance">💰 Finance</li>
+                <li class="nav-item" data-section="habits">🎯 Habits</li>
+                <li class="nav-item" data-section="mood">😊 Mood</li>
+                <li class="nav-item" data-section="fitness">💪 Fitness</li>
+                <li class="nav-item" data-section="productivity">⚡ Tasks</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>Welcome to LifeHub</h1>
+                <p>Your all-in-one platform for wellness, productivity, and growth</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card" data-nav="finance">
+                    <div class="card-icon">💰</div>
+                    <h3>Finance Tracker</h3>
+                    <p>Budget management & spending alerts</p>
+                    <div class="card-stat">
+                        <span id="dash-budget">$0</span>
+                        <small>Total Budget</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-nav="habits">
+                    <div class="card-icon">🎮</div>
+                    <h3>Habit Quest</h3>
+                    <p>Gamified habit tracking with rewards</p>
+                    <div class="card-stat">
+                        <span id="dash-habits">0</span>
+                        <small>Active Habits</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-nav="mood">
+                    <div class="card-icon">🌈</div>
+                    <h3>Mood Tracker</h3>
+                    <p>Track emotions & mental wellness</p>
+                    <div class="card-stat">
+                        <span id="dash-mood">😊</span>
+                        <small>Today's Mood</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-nav="fitness">
+                    <div class="card-icon">💪</div>
+                    <h3>Fitness Tracker</h3>
+                    <p>Workouts, steps, and health goals</p>
+                    <div class="card-stat">
+                        <span id="dash-workouts">0</span>
+                        <small>Workouts This Week</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-card" data-nav="productivity">
+                    <div class="card-icon">✅</div>
+                    <h3>Productivity Hub</h3>
+                    <p>Tasks, goals, and time management</p>
+                    <div class="card-stat">
+                        <span id="dash-tasks">0</span>
+                        <small>Tasks Today</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-card stats">
+                    <div class="card-icon">📈</div>
+                    <h3>Overall Progress</h3>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="total-points">0</span>
+                            <span class="stat-label">Total Points</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="streak-days">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finance Section -->
+        <section id="finance" class="section">
+            <div class="section-header">
+                <h1>💰 Finance Tracker</h1>
+                <p>Smart money management for students</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-value" id="total-budget">$0.00</div>
+                    <div class="stat-label">Total Budget</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💸</div>
+                    <div class="stat-value" id="total-spent">$0.00</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💚</div>
+                    <div class="stat-value" id="total-remaining">$0.00</div>
+                    <div class="stat-label">Remaining</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="category-count">0</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h2>📊 Spending Overview</h2>
+                <div id="spending-chart" class="chart-container"></div>
+                <div id="spending-breakdown" class="breakdown-container"></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h2>Budget Categories</h2>
+                    <div class="form-group">
+                        <input type="text" id="category-name" placeholder="Category name (e.g., Food)">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="category-budget" placeholder="Budget amount" step="0.01">
+                    </div>
+                    <button class="btn btn-primary" onclick="addCategory()">Add Category</button>
+                    <div id="categories-list" class="list-container"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Add Expense</h2>
+                    <div class="form-group">
+                        <select id="expense-category">
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="expense-description" placeholder="What did you buy?">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="expense-amount" placeholder="Amount" step="0.01">
+                    </div>
+                    <button class="btn btn-primary" onclick="addExpense()">Add Expense</button>
+                    <div id="transactions-list" class="list-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habits Section -->
+        <section id="habits" class="section">
+            <div class="section-header">
+                <h1>🎮 Habit Quest</h1>
+                <p>Level up your life with gamified habits</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value" id="habit-level">1</div>
+                    <div class="stat-label">Level</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="habit-points">0</div>
+                    <div class="stat-label">Points</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="habit-streak">0</div>
+                    <div class="stat-label">Streak</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value" id="habit-badges">0</div>
+                    <div class="stat-label">Badges</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h2>📈 Progress Overview</h2>
+                <div id="habits-chart" class="chart-container"></div>
+                <div class="stats-mini-grid">
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="completion-today">0</div>
+                        <div class="mini-stat-label">Completed Today</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="completion-week">0</div>
+                        <div class="mini-stat-label">This Week</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="best-streak">0</div>
+                        <div class="mini-stat-label">Best Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h2>My Habits</h2>
+                    <div class="form-row">
+                        <input type="text" id="habit-name" placeholder="Enter a new habit...">
+                        <button class="btn btn-primary" onclick="addHabit()">Add</button>
+                    </div>
+                    <div id="habits-list" class="list-container"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Achievements</h2>
+                    <div id="badges-grid" class="badges-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood Section -->
+        <section id="mood" class="section">
+            <div class="section-header">
+                <h1>🌈 Mood Tracker</h1>
+                <p>Track your emotions and mental wellness</p>
+            </div>
+
+            <div class="mood-selector">
+                <h2>How are you feeling today?</h2>
+                <div class="mood-grid">
+                    <div class="mood-option" data-mood="amazing" onclick="setMood('amazing', '🤩')">
+                        <div class="mood-emoji">🤩</div>
+                        <div class="mood-label">Amazing</div>
+                    </div>
+                    <div class="mood-option" data-mood="happy" onclick="setMood('happy', '😊')">
+                        <div class="mood-emoji">😊</div>
+                        <div class="mood-label">Happy</div>
+                    </div>
+                    <div class="mood-option" data-mood="okay" onclick="setMood('okay', '😐')">
+                        <div class="mood-emoji">😐</div>
+                        <div class="mood-label">Okay</div>
+                    </div>
+                    <div class="mood-option" data-mood="sad" onclick="setMood('sad', '😢')">
+                        <div class="mood-emoji">😢</div>
+                        <div class="mood-label">Sad</div>
+                    </div>
+                    <div class="mood-option" data-mood="anxious" onclick="setMood('anxious', '😰')">
+                        <div class="mood-emoji">😰</div>
+                        <div class="mood-label">Anxious</div>
+                    </div>
+                    <div class="mood-option" data-mood="angry" onclick="setMood('angry', '😠')">
+                        <div class="mood-emoji">😠</div>
+                        <div class="mood-label">Angry</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h2>📊 Mood Analytics</h2>
+                <div id="mood-chart" class="chart-container"></div>
+                <div id="mood-insights" class="insights-container"></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h2>Add Note</h2>
+                    <div class="form-group">
+                        <textarea id="mood-note" placeholder="What's on your mind? (optional)" rows="4"></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveMood()">Save Mood Entry</button>
+                </div>
+
+                <div class="card">
+                    <h2>Mood Calendar</h2>
+                    <div id="mood-calendar" class="mood-calendar"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Mood History</h2>
+                <div id="mood-history" class="list-container"></div>
+            </div>
+        </section>
+
+        <!-- Fitness Section -->
+        <section id="fitness" class="section">
+            <div class="section-header">
+                <h1>💪 Fitness Tracker</h1>
+                <p>Track workouts, steps, and health goals</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon">🏃</div>
+                    <div class="stat-value" id="total-workouts">0</div>
+                    <div class="stat-label">Total Workouts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-value" id="total-minutes">0</div>
+                    <div class="stat-label">Total Minutes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="total-calories">0</div>
+                    <div class="stat-label">Calories Burned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value" id="workouts-this-month">0</div>
+                    <div class="stat-label">This Month</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h2>📊 Fitness Analytics</h2>
+                <div id="fitness-chart" class="chart-container"></div>
+                <div id="workout-breakdown" class="breakdown-container"></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h2>Log Workout</h2>
+                    <div class="form-group">
+                        <select id="workout-type">
+                            <option value="">Select workout type</option>
+                            <option value="running">🏃 Running</option>
+                            <option value="cycling">🚴 Cycling</option>
+                            <option value="swimming">🏊 Swimming</option>
+                            <option value="gym">🏋️ Gym</option>
+                            <option value="yoga">🧘 Yoga</option>
+                            <option value="walking">🚶 Walking</option>
+                            <option value="sports">⚽ Sports</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="workout-duration" placeholder="Duration (minutes)" min="1">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="workout-calories" placeholder="Calories burned (optional)" min="0">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="workout-notes" placeholder="Notes (optional)" rows="2"></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="addWorkout()">Log Workout</button>
+                </div>
+
+                <div class="card">
+                    <h2>Workout History</h2>
+                    <div id="workouts-list" class="list-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productivity Section -->
+        <section id="productivity" class="section">
+            <div class="section-header">
+                <h1>⚡ Productivity Hub</h1>
+                <p>Tasks, goals, and time management</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="tasks-completed">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-value" id="tasks-pending">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="productivity-rate">0%</div>
+                    <div class="stat-label">Completion Rate</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h2>Add Task</h2>
+                    <div class="form-group">
+                        <input type="text" id="task-title" placeholder="Task title">
+                    </div>
+                    <div class="form-group">
+                        <select id="task-priority">
+                            <option value="low">🟢 Low Priority</option>
+                            <option value="medium" selected>🟡 Medium Priority</option>
+                            <option value="high">🔴 High Priority</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="task-due">
+                    </div>
+                    <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+                </div>
+
+                <div class="card">
+                    <h2>Pomodoro Timer</h2>
+                    <div class="pomodoro-container">
+                        <div class="timer-display" id="timer-display">25:00</div>
+                        <div class="timer-controls">
+                            <button class="btn" onclick="startTimer()">Start</button>
+                            <button class="btn" onclick="pauseTimer()">Pause</button>
+                            <button class="btn" onclick="resetTimer()">Reset</button>
+                        </div>
+                        <div class="timer-info">
+                            <span id="timer-mode">Work Session</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h2>📊 Productivity Analytics</h2>
+                <div id="productivity-chart" class="chart-container"></div>
+                <div class="stats-mini-grid">
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="tasks-total">0</div>
+                        <div class="mini-stat-label">Total Tasks</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="tasks-today-complete">0</div>
+                        <div class="mini-stat-label">Completed Today</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-value" id="avg-completion-time">-</div>
+                        <div class="mini-stat-label">Avg Time to Complete</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>My Tasks</h2>
+                <div class="tasks-filter">
+                    <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+                    <button class="filter-btn" onclick="filterTasks('active')">Active</button>
+                    <button class="filter-btn" onclick="filterTasks('completed')">Completed</button>
+                </div>
+                <div id="tasks-list" class="list-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
